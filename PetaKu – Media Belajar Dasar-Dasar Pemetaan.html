@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PetaKu – Media Belajar Dasar-Dasar Pemetaan</title>
+<meta name="claude:search" content="Website media pembelajaran Geografi kelas X (SMA/MA) tentang dasar-dasar pemetaan, dengan peta interaktif Pulau Jawa: kota, gunung api, sungai, batas provinsi, garis lintang-bujur, dan pengukur jarak berskala. Ada materi, kalkulator skala, kuis, dan alur belajar. Tampilan ilustratif bergaya atlas, warna tosca dan jingga.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f8f4;--fg:#14322d;--card:#fff;--mut:#5a736b;--ac:#0f8b78;--ac2:#f2a33a;--bd:#d6e4de;--pk:#ffe4d6;--bl:#d8f0f5;--yl:#fff1c9;--gr:#dff3d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1917;--fg:#e3f1ed;--card:#15262a;--mut:#93b0a8;--ac:#35c4ac;--ac2:#f0b455;--bd:#25403b;--pk:#3a2a24;--bl:#17323a;--yl:#38321b;--gr:#1f3320;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1917;--fg:#e3f1ed;--card:#15262a;--mut:#93b0a8;--ac:#35c4ac;--ac2:#f0b455;--bd:#25403b;--pk:#3a2a24;--bl:#17323a;--yl:#38321b;--gr:#1f3320;color-scheme:dark}
+html{scroll-padding-top:90px;scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.1}
+header{position:sticky;top:10px;z-index:30;margin:10px auto 0;max-width:900px;width:calc(100% - 24px);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:99px;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 18px;box-shadow:0 8px 24px #0a3a3022}
+.logo{font-weight:800;font-size:1.25rem;color:var(--ac)}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1}nav a{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:.9rem;font-weight:600}nav a:hover{background:var(--bd)}
+#tg{border:0;background:var(--ac);color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.hero{margin-top:-62px;position:relative;color:#fff}
+.hero svg.sc{display:block;width:100%;height:auto;min-height:340px;object-fit:cover}
+.hero .tx{position:absolute;left:max(5%,calc(50% - 480px));top:120px;max-width:min(520px,88%)}
+.hero h1{font-size:clamp(2.2rem,7vw,4.2rem);margin:6px 0;text-shadow:0 3px 14px #0a3a5a66;font-weight:800}
+.hero p{margin:0 0 16px;text-shadow:0 1px 8px #0a3a5a88;font-weight:600}
+.tag{display:inline-block;background:var(--ac2);color:#3a2300;padding:3px 14px;border-radius:99px;font-weight:800;transform:rotate(-3deg);font-family:"Baloo 2",sans-serif}
+.btn{display:inline-block;background:var(--ac2);color:#3a2300;border:0;padding:10px 22px;border-radius:99px;font-weight:800;cursor:pointer;text-decoration:none;font-size:.95rem;box-shadow:0 5px 0 #b97a1b;font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b97a1b}.btn.s{background:var(--ac);color:#fff;box-shadow:0 5px 0 #09594d}
+main{max-width:1020px;margin:0 auto;padding:0 16px 60px}
+section{margin-top:56px}h2{margin:0 0 6px;font-size:2.1rem}.sub{color:var(--mut);margin:0 0 18px}
+.notes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.note{width:min(100%,190px);padding:16px 14px;border-radius:6px 24px 8px 22px;background:var(--c);box-shadow:3px 6px 0 #0001;transform:rotate(var(--r))}
+.note b{display:block;font:800 1.7rem "Baloo 2";color:var(--ac)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:2px solid var(--bd);background:var(--card);color:var(--fg);padding:7px 15px;border-radius:99px;cursor:pointer;font:700 .9rem Nunito}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac);transform:rotate(-1.5deg)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:30px 10px 30px 10px;padding:20px 22px;box-shadow:0 10px 30px #0a3a3014}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--bd);padding:7px 10px;text-align:left}th{background:var(--bl)}.sc{overflow-x:auto}
+.band{margin:56px -16px 0;padding:44px 16px 36px;background:linear-gradient(180deg,var(--bl),var(--bg));border-radius:60px 60px 0 0}
+.stage{position:relative;max-width:1000px;margin:0 auto}
+.chips{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 -14px 12px;align-items:center}
+.chip{background:var(--card);border:2px solid var(--bd);border-radius:99px;padding:3px 11px 3px 8px;font-size:.84rem;font-weight:700;cursor:pointer;display:flex;gap:6px;align-items:center;box-shadow:0 3px 8px #0002;user-select:none}
+.chip input{display:none}.chip i{width:12px;height:12px;border-radius:50%;background:var(--k)}.chip.off{opacity:.5}.chip.off i{background:#aaa}
+.chips select{border:2px solid var(--bd);background:var(--card);color:var(--fg);border-radius:99px;padding:3px 8px;font:700 .84rem Nunito}
+.mw{overflow-x:auto;border-radius:34px 12px 34px 12px;border:4px solid var(--card);box-shadow:0 14px 40px #0a4a6a40;background:#7cc6dd}
+#map{display:block;width:100%;min-width:720px;height:auto}
+.poi{cursor:pointer}.poi:hover .pm{transform:scale(1.35);transform-box:fill-box;transform-origin:center}
+.pm{transition:transform .15s}
+.floatc{position:absolute;left:10px;bottom:10px;width:min(300px,62%);background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:20px 6px 20px 6px;padding:10px 14px;font-size:.88rem;box-shadow:0 6px 20px #0003;z-index:2}
+.floatc b{color:var(--ac)}.res{font-weight:800;color:var(--ac);margin-top:4px}
+@media(max-width:700px){.floatc{position:static;width:auto;margin-top:10px}}
+select,input{background:var(--bg);color:var(--fg);border:2px solid var(--bd);border-radius:12px;padding:7px 10px;font:600 .95rem Nunito;max-width:100%}
+.calc{background:var(--yl);border-radius:40px 14px 40px 14px;padding:22px;transform:rotate(-.6deg)}
+.calc label{font-weight:700;font-size:.9rem}
+.q{margin-bottom:16px}.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 14px;border:2px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:99px;cursor:pointer;font:600 .95rem Nunito}
+.opt.ok{background:#1f9d6a;color:#fff;border-color:#1f9d6a}.opt.no{background:#d4504a;color:#fff;border-color:#d4504a}
+.tl{position:relative;max-width:760px;margin:0 auto}
+.tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:4px dotted var(--ac2);opacity:.6}
+.st{width:46%;margin:18px 0;padding:12px 16px;border-radius:22px;background:var(--c);position:relative}
+.st:nth-child(odd){margin-right:auto;border-top-right-radius:4px}.st:nth-child(even){margin-left:auto;border-top-left-radius:4px}
+.st b{font-family:"Baloo 2";color:var(--ac)}.st small{display:block;color:var(--mut);line-height:1.4}
+.mt{text-align:center;font:800 1.1rem "Baloo 2";margin:30px 0 -10px}
+@media(max-width:640px){.tl:before{left:8px}.st{width:calc(100% - 26px)!important;margin-left:26px!important}}
+details{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:10px 16px;margin:9px 0}summary{cursor:pointer;font-weight:700}
+footer{text-align:center;color:var(--mut);padding:30px 16px;font-size:.85rem}
+</style>
+</head>
+<body>
+<header><span class="logo">🧭 PetaKu</span>
+<nav><a href="#tujuan">Tujuan</a><a href="#materi">Materi</a><a href="#peta">Peta Jawa</a><a href="#skala">Skala</a><a href="#latihan">Latihan</a><a href="#alur">Alur</a></nav>
+<button id="tg" aria-label="Ganti tema">◐</button></header>
+
+<div class="hero">
+<svg class="sc" viewBox="0 0 900 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8fb8"/><stop offset=".6" stop-color="#8fdbe0"/><stop offset="1" stop-color="#ffe3b0"/></linearGradient>
+<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c8f87"/><stop offset="1" stop-color="#2a6b66"/></linearGradient>
+<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a5c"/><stop offset="1" stop-color="#1c5242"/></linearGradient>
+<linearGradient id="sa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa4c0"/><stop offset="1" stop-color="#0d6c8c"/></linearGradient></defs>
+<rect width="900" height="380" fill="url(#sk)"/><circle cx="700" cy="120" r="50" fill="#fff6c8" opacity=".95"/><circle cx="700" cy="120" r="80" fill="#fff6c8" opacity=".25"/>
+<g fill="#fff" opacity=".8"><ellipse cx="180" cy="80" rx="60" ry="14"/><ellipse cx="220" cy="70" rx="40" ry="14"/><ellipse cx="520" cy="55" rx="55" ry="12"/><ellipse cx="800" cy="50" rx="45" ry="10"/></g>
+<path d="M0 270L90 200L150 240L260 150L330 210L400 170L520 260L640 190L760 240L860 180L900 210V320H0Z" fill="url(#m1)"/>
+<path d="M0 300L120 250L210 290L330 215L450 285L560 240L700 300L820 245L900 280V340H0Z" fill="url(#m2)"/>
+<path d="M258 150l14 20l-14 -6l-12 8z" fill="#fff" opacity=".85"/>
+<path d="M0 305C150 290 300 320 450 305S750 290 900 310V380H0Z" fill="url(#sa)"/>
+<g fill="none" stroke="#fff" stroke-width="2" opacity=".5"><path d="M30 330q15-8 30 0t30 0"/><path d="M300 350q15-8 30 0t30 0"/><path d="M620 335q15-8 30 0t30 0"/><path d="M790 358q15-8 30 0t30 0"/></g>
+<g transform="translate(560 318)"><path d="M0 0h70l-10 16h-50z" fill="#8a3b2b"/><path d="M35 0V-42L62 -6H35z" fill="#fff"/><path d="M32 0V-34L10 -6z" fill="#ffe3b0"/></g>
+<g transform="translate(120 250) rotate(-12)"><circle r="46" fill="#fff" opacity=".9" stroke="#0f6b5c" stroke-width="4"/><path d="M0-38L9 0L0 -6L-9 0Z" fill="#d4504a"/><path d="M0 38L9 0L0 6L-9 0Z" fill="#335"/><text y="-52" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">U</text></g></svg>
+<div class="tx"><span class="tag">Geografi · Kelas X</span><h1>Dasar-Dasar<br>Pemetaan</h1><p>Baca peta, hitung skala, lalu jelajahi Pulau Jawa dan ukur jaraknya sendiri.</p><a class="btn" href="#peta">Jelajahi Peta ↓</a></div></div>
+
+<main>
+<section id="tujuan"><h2 style="text-align:center">Kamu akan belajar…</h2>
+<div class="notes">
+<div class="note" style="--c:var(--pk);--r:-2deg"><b>1</b>Pengertian, fungsi, dan jenis peta</div>
+<div class="note" style="--c:var(--bl);--r:1.5deg"><b>2</b>Unsur peta dan cara menafsirkannya</div>
+<div class="note" style="--c:var(--yl);--r:-1deg"><b>3</b>Menghitung skala dan jarak</div>
+<div class="note" style="--c:var(--gr);--r:2deg"><b>4</b>Proyeksi peta dan distorsinya</div>
+<div class="note" style="--c:var(--pk);--r:-1.5deg"><b>5</b>Membuat denah sederhana sekolah</div></div></section>
+
+<section id="materi"><h2>Materi</h2><p class="sub">Pilih topik untuk mempelajarinya.</p>
+<div class="tabs" id="tabs"></div><div class="card" id="tabc"></div></section>
+</main>
+
+<div class="band" id="peta"><div class="stage">
+<h2 style="text-align:center">Peta Interaktif Pulau Jawa</h2>
+<p class="sub" style="text-align:center">Nyalakan lapisan, ketuk kota atau gunung, lalu aktifkan 📏 dan pilih dua titik untuk mengukur jarak lurus.</p>
+<div class="chips" id="chips"></div>
+<div class="mw"><svg id="map" viewBox="0 0 900 330" role="img" aria-label="Peta interaktif Pulau Jawa"></svg></div>
+<div class="floatc" id="info"><b>Petunjuk</b><br>Ketuk penanda di peta untuk melihat informasinya.</div>
+</div></div>
+
+<main>
+<section id="skala"><h2>Kalkulator Skala</h2><p class="sub">Isi nilai yang diketahui, pilih yang dicari. Ingat 1 km = 100.000 cm.</p>
+<div class="calc"><select id="km"><option value="j">Cari jarak sebenarnya</option><option value="p">Cari jarak pada peta</option><option value="s">Cari skala</option></select>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:12px 0">
+<label>Jarak peta (cm)<br><input id="a" type="number" value="4"></label><label>Penyebut skala<br><input id="b" type="number" value="50000"></label><label>Jarak sebenarnya (km)<br><input id="c" type="number" value="2"></label></div>
+<button class="btn s" id="hit">Hitung</button><div class="res" id="hr"></div></div></section>
+
+<section id="latihan"><h2>Latihan</h2><p class="sub">Kerjakan dulu, jangan intip kunci. Ketuk jawabanmu.</p>
+<div class="card" id="quiz"></div><div class="res" id="score"></div>
+<h3>Uraian</h3>
+<details><summary>1. Mengapa setiap proyeksi peta memiliki distorsi?</summary><p>Permukaan lengkung tidak dapat diratakan tanpa diregangkan atau dipotong.</p></details>
+<details><summary>2. Jarak dua kota 60 km. Berapa jaraknya pada peta berskala 1:1.500.000?</summary><p>6.000.000 cm ÷ 1.500.000 = 4 cm.</p></details>
+<details><summary>3. Berikan dua contoh pemanfaatan peta di lingkunganmu.</summary><p>Jawaban bervariasi, misalnya menentukan jalur evakuasi dan merencanakan rute perjalanan.</p></details></section>
+
+<section id="alur"><h2 style="text-align:center">Alur Belajar</h2><p class="sub" style="text-align:center">Dua pertemuan, masing-masing 2 JP × 45 menit.</p>
+<div class="mt">Pertemuan 1 · Mengenal dan membaca peta</div>
+<div class="tl">
+<div class="st" style="--c:var(--pk)"><b>Awal · 15 mnt</b><small>Pertanyaan pemantik: “Bagaimana menjelaskan lokasi sekolah tanpa peta?”</small></div>
+<div class="st" style="--c:var(--bl)"><b>Memahami · 30 mnt</b><small>Amati peta umum dan tematik, simpulkan pengertian, fungsi, jenis, unsur.</small></div>
+<div class="st" style="--c:var(--yl)"><b>Mengaplikasi · 30 mnt</b><small>Analisis satu peta dengan LKPD 1, lalu presentasi.</small></div>
+<div class="st" style="--c:var(--gr)"><b>Merefleksi · 15 mnt</b><small>Tebak simbol, refleksi, tiket keluar.</small></div></div>
+<div class="mt">Pertemuan 2 · Skala, proyeksi, denah</div>
+<div class="tl">
+<div class="st" style="--c:var(--pk)"><b>Awal · 10 mnt</b><small>Ulas unsur peta; tantangan menaksir jarak.</small></div>
+<div class="st" style="--c:var(--bl)"><b>Memahami · 25 mnt</b><small>Hitung skala; bandingkan proyeksi azimutal, kerucut, silinder.</small></div>
+<div class="st" style="--c:var(--yl)"><b>Mengaplikasi · 40 mnt</b><small>Ukur area sekolah, buat denah berskala (LKPD 2).</small></div>
+<div class="st" style="--c:var(--gr)"><b>Merefleksi · 15 mnt</b><small>Saling memberi umpan balik dan menulis refleksi.</small></div></div>
+<details open><summary>LKPD 1 · Analisis peta</summary><p>Tuliskan judul dan jenis peta, sebutkan unsur yang ada, jelaskan tiga simbol, lalu tulis satu kesimpulan. <i>Tips: pakai peta Jawa di atas.</i></p></details>
+<details><summary>LKPD 2 · Denah sekolah</summary><p>Pilih satu area sekolah, ukur panjang dan lebarnya, tentukan skala, gambar denah, lalu lengkapi judul, arah utara, dan legenda.</p></details>
+<details><summary>Rubrik denah (skor maks 16)</summary><div class="sc"><table><tr><th>Aspek</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+<tr><td>Kelengkapan unsur</td><td>Judul, skala, arah, legenda lengkap</td><td>Kurang 1</td><td>Kurang 2</td><td>Kurang 3 atau lebih</td></tr>
+<tr><td>Ketepatan skala</td><td>Semua tepat</td><td>Sebagian besar tepat</td><td>Sebagian tepat</td><td>Belum tepat</td></tr>
+<tr><td>Keterbacaan</td><td>Sangat jelas</td><td>Jelas</td><td>Cukup jelas</td><td>Sulit dibaca</td></tr>
+<tr><td>Kerja sama</td><td>Semua aktif</td><td>Sebagian besar aktif</td><td>Sebagian aktif</td><td>Hanya satu orang</td></tr></table></div><p>Nilai = (skor ÷ 16) × 100.</p></details></section>
+</main>
+<footer>PetaKu · Geografi Kelas X · Fase E · Pembelajaran Mendalam<br>Peta Jawa digambar sederhana (perkiraan) untuk pembelajaran.</footer>
+
+<script>
+var T={
+"Pengertian & Fungsi":"<p><b>Peta</b> adalah gambaran permukaan bumi pada bidang datar yang diperkecil dengan skala dan proyeksi tertentu. Ilmu dan seni membuat peta disebut <b>kartografi</b>.</p><b>Fungsi peta:</b><ul><li>Menunjukkan lokasi atau posisi suatu tempat.</li><li>Menggambarkan luas, bentuk, dan jarak.</li><li>Menampilkan fenomena alam dan buatan.</li><li>Menyajikan informasi keruangan.</li></ul>",
+"Jenis Peta":"<p><b>Menurut isi:</b> peta umum (topografi, korografi) dan peta khusus/tematik (kepadatan penduduk, rawan bencana).</p><p><b>Menurut bentuk:</b> peta datar (2D), peta timbul (3D, memperlihatkan relief), peta digital.</p><p><b>Menurut skala:</b> makin besar angka penyebut, makin kecil skalanya dan makin sedikit detailnya.</p><div class='sc'><table><tr><th>Jenis</th><th>Skala</th></tr><tr><td>Kadaster/teknik</td><td>1:100 – 1:5.000</td></tr><tr><td>Skala besar</td><td>1:5.000 – 1:250.000</td></tr><tr><td>Skala sedang</td><td>1:250.000 – 1:500.000</td></tr><tr><td>Skala kecil</td><td>1:500.000 – 1:1.000.000</td></tr><tr><td>Geografis</td><td>lebih kecil dari 1:1.000.000</td></tr></table></div>",
+"Unsur Peta":"<div class='sc'><table><tr><th>Unsur</th><th>Kegunaan</th></tr><tr><td>Judul</td><td>Isi dan wilayah peta</td></tr><tr><td>Skala</td><td>Perbandingan jarak di peta dengan jarak sebenarnya</td></tr><tr><td>Orientasi</td><td>Petunjuk arah, umumnya ke utara</td></tr><tr><td>Simbol</td><td>Mewakili objek berupa titik, garis, atau area</td></tr><tr><td>Legenda</td><td>Arti simbol</td></tr><tr><td>Garis astronomis</td><td>Garis lintang dan bujur untuk koordinat</td></tr><tr><td>Garis tepi</td><td>Bingkai pembatas peta</td></tr><tr><td>Inset</td><td>Peta kecil sisipan untuk memperjelas letak</td></tr><tr><td>Lettering</td><td>Aturan penulisan, mis. huruf miring untuk perairan</td></tr><tr><td>Sumber dan tahun</td><td>Asal data dan waktu pembuatan</td></tr></table></div><p>Coba temukan judul, kompas, skala batang, legenda, dan garis astronomis di peta Jawa!</p>",
+"Skala & Jarak":"<p>Gunakan satuan yang sama (cm). 1 km = 100.000 cm.</p><ul><li>Penyebut skala = jarak sebenarnya ÷ jarak pada peta</li><li>Jarak sebenarnya = jarak pada peta × penyebut skala</li><li>Jarak pada peta = jarak sebenarnya ÷ penyebut skala</li></ul><p><b>Contoh 1.</b> Skala 1:50.000, jarak peta 4 cm → 4 × 50.000 = 200.000 cm = 2 km.</p><p><b>Contoh 2.</b> Jarak sebenarnya 15 km, jarak peta 30 cm → 1.500.000 ÷ 30 = 50.000, skala 1:50.000.</p>",
+"Proyeksi Peta":"<p>Proyeksi adalah cara memindahkan permukaan bumi yang lengkung ke bidang datar. Proses ini selalu menimbulkan <b>distorsi</b> pada bentuk, luas, jarak, atau arah, sehingga proyeksi dipilih untuk mengendalikannya.</p><div class='sc'><table><tr><th>Bidang proyeksi</th><th>Cocok untuk</th></tr><tr><td>Azimutal (bidang datar)</td><td>Daerah kutub</td></tr><tr><td>Kerucut</td><td>Daerah lintang sedang</td></tr><tr><td>Silinder</td><td>Daerah sekitar khatulistiwa</td></tr></table></div>",
+"Membaca & Memanfaatkan":"<p><b>Langkah membaca peta:</b> baca judul, periksa skala dan arah, pelajari legenda, lalu tafsirkan pola yang tampak.</p><p><b>Bentang alam:</b> gunung, sungai, pantai. <b>Bentang budaya:</b> jalan, permukiman, lahan pertanian.</p><p>Pemanfaatan: tata ruang wilayah, mitigasi bencana, perencanaan transportasi, dan analisis potensi daerah.</p>"};
+var tabs=document.getElementById("tabs"),tc=document.getElementById("tabc");
+Object.keys(T).forEach(function(k,i){var b=document.createElement("button");b.textContent=k;b.onclick=function(){[].forEach.call(tabs.children,function(x){x.classList.remove("on")});b.classList.add("on");tc.innerHTML=T[k]};tabs.appendChild(b);if(!i)b.click()});
+
+/* ===== PETA JAWA ===== */
+var S=80,svg=document.getElementById("map");
+function P(o,a){return[(o-105)*S+20,(-5.5-a)*S+20]}
+function sm(p,c){var n=p.length,s="M"+p[0].join(",");for(var i=0;i<(c?n:n-1);i++){var p0=c?p[(i-1+n)%n]:p[Math.max(i-1,0)],p1=p[i],p2=p[(i+1)%n],p3=c?p[(i+2)%n]:p[Math.min(i+2,n-1)];s+="C"+[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]].map(function(v){return+v.toFixed(1)}).join(",")}return s+(c?"Z":"")}
+function pl(a){return a.map(function(q){return P(q[0],q[1])})}
+var jawa=sm(pl([[105.2,-6.75],[105.35,-6.45],[105.9,-5.95],[106.1,-5.9],[106.55,-6.0],[106.85,-6.1],[107.3,-5.95],[107.85,-6.2],[108.3,-6.3],[108.6,-6.75],[109.1,-6.88],[109.7,-6.85],[110.2,-6.9],[110.5,-6.95],[110.65,-6.5],[111.0,-6.55],[111.4,-6.7],[112.0,-6.9],[112.55,-7.1],[112.75,-7.25],[112.95,-7.65],[113.4,-7.7],[114.0,-7.75],[114.4,-8.0],[114.45,-8.4],[114.4,-8.7],[114.0,-8.6],[113.6,-8.4],[113.1,-8.3],[112.6,-8.4],[112.0,-8.3],[111.4,-8.25],[110.9,-8.15],[110.4,-8.0],[109.9,-7.95],[109.4,-7.75],[109.0,-7.7],[108.5,-7.75],[108.0,-7.7],[107.5,-7.4],[107.0,-7.3],[106.55,-7.05],[106.4,-7.4],[106.0,-7.1],[105.5,-6.95]]),1);
+var madura=sm(pl([[112.75,-7.1],[113.3,-7.02],[113.9,-7.05],[114.1,-7.15],[113.6,-7.22],[113.0,-7.2]]),1);
+var bali=sm(pl([[114.45,-8.2],[114.9,-8.12],[115.4,-8.1],[115.7,-8.4],[115.3,-8.8],[114.8,-8.75],[114.5,-8.6]]),1);
+var V=[["Gede-Pangrango",106.98,-6.78,"Gunung api di Jawa Barat, tinggi sekitar 3.000 m. Kawasannya jadi taman nasional."],["Ciremai",108.4,-6.89,"Gunung api tertinggi di Jawa Barat, 3.078 m."],["Slamet",109.21,-7.24,"Gunung api tertinggi di Jawa Tengah, 3.428 m."],["Merapi",110.44,-7.54,"Salah satu gunung api paling aktif di Indonesia, di utara Yogyakarta. Contoh objek peta rawan bencana."],["Bromo",112.95,-7.94,"Kaldera di Jawa Timur, 2.329 m, bagian dari Taman Nasional Bromo Tengger Semeru."],["Semeru",112.92,-8.11,"Puncak tertinggi Pulau Jawa, 3.676 m."]];
+var C=[["Serang",106.15,-6.12,"Ibu kota Provinsi Banten."],["Jakarta",106.85,-6.2,"Pusat ekonomi dan kota terbesar di Indonesia, di tepi Teluk Jakarta."],["Bandung",107.61,-6.91,"Ibu kota Jawa Barat, berada di dataran tinggi sekitar 700 m dpl sehingga udaranya sejuk."],["Cirebon",108.55,-6.72,"Kota pelabuhan di jalur pantai utara (pantura)."],["Semarang",110.42,-6.97,"Ibu kota Jawa Tengah dengan pelabuhan di pantai utara."],["Surakarta",110.82,-7.57,"Dikenal sebagai Solo, dilalui Bengawan Solo."],["Yogyakarta",110.37,-7.8,"Ibu kota Daerah Istimewa Yogyakarta, di selatan Gunung Merapi."],["Surabaya",112.75,-7.25,"Ibu kota Jawa Timur dan kota terbesar kedua di Indonesia."],["Malang",112.63,-7.98,"Kota di dataran tinggi Jawa Timur."],["Banyuwangi",114.37,-8.21,"Kota di ujung timur Jawa, menghadap Selat Bali."]];
+var R=[[[107.6,-7.15],[107.4,-6.7],[107.35,-6.1]],[[111.0,-7.95],[110.8,-7.55],[111.4,-7.4],[112.0,-7.15],[112.55,-7.15]],[[112.5,-7.95],[112.2,-7.8],[112.6,-7.5],[112.75,-7.3]]];
+var s='<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ddff0"/><stop offset="1" stop-color="#3a9cc4"/></linearGradient><linearGradient id="ld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd27a"/><stop offset=".6" stop-color="#c9d98a"/><stop offset="1" stop-color="#dfc98f"/></linearGradient><radialGradient id="hl"><stop offset="0" stop-color="#8a5a2b" stop-opacity=".75"/><stop offset="1" stop-color="#8a5a2b" stop-opacity="0"/></radialGradient><pattern id="wv" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M2 12q9-8 18 0t18 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/></pattern><filter id="tx" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .32 0 0 0 0 .12 0 0 0 .9 -.3"/></filter><filter id="sh"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="#06364f" flood-opacity=".4"/></filter><clipPath id="lc"><path d="'+jawa+'"/></clipPath></defs>';
+s+='<rect width="900" height="330" fill="url(#sea)"/><rect width="900" height="330" fill="url(#wv)"/>';
+[jawa,madura,bali].forEach(function(d,i){s+='<path d="'+d+'" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".5" stroke-width="12" stroke-linejoin="round"/><path d="'+d+'" fill="url(#ld)" stroke="#8a7a45" stroke-width="1.5" '+(i?'':'filter="url(#sh)"')+'/>'});
+s+='<g clip-path="url(#lc)"><rect width="900" height="330" filter="url(#tx)" opacity=".5"/>';
+V.forEach(function(v){var p=P(v[1],v[2]);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="34" fill="url(#hl)"/>'});
+s+='<g id="g-prov" fill="none" stroke="#7a4a8a" stroke-width="1.6" stroke-dasharray="6 4" opacity=".8">';
+[[106.6,0],[108.8,0],[111.3,0]].forEach(function(b){var x=P(b[0],0)[0];s+='<path d="M'+x+' 0V330"/>'});s+='</g></g>';
+s+='<g id="g-prov2" font-size="12" font-weight="800" fill="#5b2f70" text-anchor="middle" font-style="italic">';
+[["BANTEN",106.15,-6.45],["JAWA BARAT",107.7,-7.05],["JAWA TENGAH",110.0,-7.3],["JAWA TIMUR",112.7,-7.75]].forEach(function(l){var p=P(l[1],l[2]);s+='<text x="'+p[0]+'" y="'+p[1]+'">'+l[0]+'</text>'});s+='</g>';
+s+='<g id="g-sungai" fill="none" stroke="#2e86d1" stroke-width="3" stroke-linecap="round">';R.forEach(function(r){s+='<path d="'+sm(pl(r))+'"/>'});s+='</g>';
+s+='<g id="g-grid" style="display:none" stroke="#17506b" stroke-opacity=".55" stroke-dasharray="4 4" font-size="10" fill="#0b3b52">';
+for(var o=106;o<=114;o++){var x=P(o,0)[0];s+='<path d="M'+x+' 0V330"/><text x="'+(x+3)+'" y="326">'+o+'° BT</text>'}
+for(var a=6;a<=8;a++){var y=P(0,-a)[1];s+='<path d="M0 '+y+'H900"/><text x="4" y="'+(y-3)+'">'+a+'° LS</text>'}s+='</g>';
+s+='<g id="g-gn">';V.forEach(function(v,i){var p=P(v[1],v[2]);s+='<g class="poi" data-t="v" data-i="'+i+'" tabindex="0"><path class="pm" d="M'+(p[0]-9)+' '+(p[1]+7)+'L'+p[0]+' '+(p[1]-10)+'L'+(p[0]+9)+' '+(p[1]+7)+'Z" fill="#c0392b" stroke="#fff" stroke-width="2"/><text x="'+p[0]+'" y="'+(p[1]+19)+'" font-size="10" text-anchor="middle" font-weight="700" fill="#5a1d14" stroke="#fff" stroke-width="2.5" paint-order="stroke">'+v[0]+'</text></g>'});s+='</g>';
+s+='<g id="g-kota">';C.forEach(function(c,i){var p=P(c[1],c[2]);s+='<g class="poi" data-t="c" data-i="'+i+'" tabindex="0"><circle class="pm" cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#fff" stroke="#0b5a4c" stroke-width="3"/><text x="'+p[0]+'" y="'+(p[1]-10)+'" font-size="11" text-anchor="middle" font-weight="800" fill="#10332d" stroke="#fff" stroke-width="3" paint-order="stroke">'+c[0]+'</text></g>'});s+='</g>';
+s+='<text x="130" y="296" font-size="15" font-style="italic" fill="#14587a" text-anchor="middle" opacity=".85">Samudra Hindia</text><text x="520" y="40" font-size="14" font-style="italic" fill="#14587a" text-anchor="middle" opacity=".85">Laut Jawa</text><text x="780" y="215" font-size="11" font-style="italic" fill="#14587a" text-anchor="middle">Selat Bali</text>';
+s+='<rect x="330" y="8" width="250" height="28" rx="14" fill="#fff" stroke="#0f8b78" stroke-width="2"/><text x="455" y="28" font-size="14" font-weight="800" text-anchor="middle" fill="#0b5a4c">PETA PULAU JAWA</text>';
+s+='<g transform="translate(845,78)"><circle r="26" fill="#fff" stroke="#14587a" stroke-width="2"/><path d="M0-21L7 0L0-4L-7 0Z" fill="#d4504a"/><path d="M0 21L7 0L0 4L-7 0Z" fill="#335"/><text y="-31" text-anchor="middle" font-size="13" font-weight="800" fill="#0b3b52">U</text></g>';
+var kmpx=S/111.19;s+='<g transform="translate(24,295)"><rect x="-10" y="-22" width="'+(200*kmpx+36)+'" height="48" rx="10" fill="#fff" opacity=".88"/><rect width="'+100*kmpx+'" height="7" fill="#222"/><rect x="'+100*kmpx+'" width="'+100*kmpx+'" height="7" fill="#fff" stroke="#222"/><text y="-8" font-size="10" font-weight="700">Skala batang</text><text y="20" font-size="10">0</text><text x="'+100*kmpx+'" y="20" font-size="10" text-anchor="middle">100</text><text x="'+200*kmpx+'" y="20" font-size="10" text-anchor="middle">200 km</text></g>';
+s+='<text x="890" y="323" font-size="8" text-anchor="end" fill="#0b3b52">Sumber: data perkiraan untuk pembelajaran, 2026</text><g id="gm"></g>';
+svg.innerHTML=s;
+/* chips */
+var ch=document.getElementById("chips"),info=document.getElementById("info");
+[["Kota","kota","#0b5a4c",1],["Gunung api","gn","#c0392b",1],["Sungai","sungai","#2e86d1",1],["Provinsi","prov","#7a4a8a",1],["Lintang-bujur","grid","#17506b",0]].forEach(function(l){var lb=document.createElement("label");lb.className="chip"+(l[3]?"":" off");lb.style.setProperty("--k",l[2]);lb.innerHTML="<input type='checkbox' "+(l[3]?"checked":"")+"><i></i>"+l[0];lb.firstChild.onchange=function(){lb.classList.toggle("off",!this.checked);var d=this.checked?"":"none";[l[1],l[1]+"2"].forEach(function(id){var e=document.getElementById("g-"+id);if(e)e.style.display=d})};ch.appendChild(lb)});
+var mb=document.createElement("button");mb.className="chip";mb.textContent="📏 Ukur: mati";mb.style.setProperty("--k","#000");ch.appendChild(mb);
+var ss=document.createElement("select");ss.title="Skala cetak";[1000000,2500000,5000000].forEach(function(d){ss.innerHTML+="<option value='"+d+"'>Cetak 1:"+d.toLocaleString("id-ID")+"</option>"});ch.appendChild(ss);
+var meas=0,pts=[];
+function hav(a,b){var r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 12742*Math.asin(Math.sqrt(x))}
+function f(x,n){return x.toLocaleString("id-ID",{maximumFractionDigits:n==null?1:n})}
+function calc(){var km=hav(pts[0],pts[1]),d=+ss.value;info.innerHTML="<b>Hasil ukur</b><br>Jarak lurus: <span class='res'>"+f(km)+" km</span><br>Jika dicetak skala 1:"+f(d,0)+", jaraknya di kertas = <b>"+f(km*100000/d,2)+" cm</b>"}
+ss.onchange=function(){if(pts.length==2)calc()};
+mb.onclick=function(){meas=!meas;pts=[];document.getElementById("gm").innerHTML="";mb.textContent="📏 Ukur: "+(meas?"aktif":"mati");mb.style.background=meas?"var(--ac2)":"";if(meas)info.innerHTML="<b>Mode ukur</b><br>Ketuk dua kota atau dua titik di peta."};
+function addPt(lo,la){if(pts.length==2){pts=[];document.getElementById("gm").innerHTML=""}pts.push([lo,la]);var p=P(lo,la),g=document.getElementById("gm");g.insertAdjacentHTML("beforeend","<circle cx='"+p[0]+"' cy='"+p[1]+"' r='5' fill='#f2a33a' stroke='#fff' stroke-width='2'/>");if(pts.length==2){var q=P(pts[0][0],pts[0][1]);g.insertAdjacentHTML("beforeend","<line x1='"+q[0]+"' y1='"+q[1]+"' x2='"+p[0]+"' y2='"+p[1]+"' stroke='#d4504a' stroke-width='3' stroke-dasharray='7 4'/>");calc()}}
+[].forEach.call(svg.querySelectorAll(".poi"),function(e){e.onclick=function(ev){ev.stopPropagation();var v=e.dataset.t=="v",d=(v?V:C)[+e.dataset.i];if(meas)addPt(d[1],d[2]);else info.innerHTML="<b>"+(v?"▲ ":"● ")+d[0]+"</b><br>"+d[3]+"<br><small>"+f(Math.abs(d[2]),2)+"° LS, "+f(d[1],2)+"° BT</small>"}});
+svg.addEventListener("click",function(ev){if(!meas)return;var p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;p=p.matrixTransform(svg.getScreenCTM().inverse());addPt((p.x-20)/S+105,-5.5-(p.y-20)/S)});
+
+/* ===== KALKULATOR ===== */
+var A=document.getElementById("a"),B=document.getElementById("b"),Cc=document.getElementById("c"),K=document.getElementById("km");
+document.getElementById("hit").onclick=function(){var m=K.value,a=+A.value,b=+B.value,c=+Cc.value,o=document.getElementById("hr");
+ if(m=="j")o.textContent=a+" cm × "+f(b,0)+" = "+f(a*b,0)+" cm = "+f(a*b/100000,2)+" km";
+ if(m=="p")o.textContent=c+" km = "+f(c*100000,0)+" cm; "+f(c*100000,0)+" ÷ "+f(b,0)+" = "+f(c*100000/b,2)+" cm";
+ if(m=="s")o.textContent=f(c*100000,0)+" cm ÷ "+a+" cm = "+f(c*100000/a,0)+", skalanya 1 : "+f(c*100000/a,0)};
+
+/* ===== KUIS ===== */
+var Q=[["Ilmu membuat peta disebut …",["geologi","kartografi","demografi","topologi"],1],["Peta kepadatan penduduk termasuk peta …",["umum","korografi","tematik","timbul"],2],["Unsur yang menjelaskan arti simbol adalah …",["inset","orientasi","legenda","judul"],2],["Proyeksi yang umumnya cocok untuk daerah khatulistiwa adalah …",["azimutal","kerucut","silinder","kutub"],2],["Skala 1:200.000 dan jarak pada peta 5 cm berarti jarak sebenarnya …",["1 km","5 km","10 km","100 km"],2]];
+var qd=document.getElementById("quiz"),sc=0,ans=0;
+Q.forEach(function(q,i){var d=document.createElement("div");d.className="q";d.innerHTML="<b>"+(i+1)+". "+q[0]+"</b>";q[1].forEach(function(o,j){var b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+j)+". "+o;b.onclick=function(){if(d.done)return;d.done=1;ans++;d.querySelectorAll(".opt")[q[2]].classList.add("ok");if(j==q[2])sc++;else b.classList.add("no");if(ans==Q.length)document.getElementById("score").textContent="Skormu: "+sc+" dari "+Q.length+" (nilai "+sc*20+")"};d.appendChild(b)});qd.appendChild(d)});
+document.getElementById("tg").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+</script>
+</body>
+</html>
